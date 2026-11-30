@@ -75,12 +75,13 @@ Dropout achieved the highest mean validation accuracy among the four required re
 - **requirements.txt:** Recorded experimental library versions.
 - **results/:** Experimental results and statistical analysis.
 - **results/figures/:** Training curves, confusion matrix, and performance visualizations.
+- **figure_b1.py:** Standalone script for regenerating Figure B1 using the saved five-seed experimental results and 95% confidence intervals.
 - **Demo/:** Real-time ASL recognition application and supporting files.
 - **README.md:** Project documentation and execution instructions.
 
 ## 7. How to Run the Experiments
 
-1. Download the notebook from this repository.
+1. Download or clone this repository.
 2. Open the notebook in Google Colab.
 3. Download the dataset from the provided Kaggle link.
 4. Upload the dataset as `archive.zip`.
@@ -91,6 +92,34 @@ Dropout achieved the highest mean validation accuracy among the four required re
 The complete execution may take several hours depending on the available hardware.
 
 The original experimental outputs are included in the notebook and the results directory.
+
+### Regenerating Figure B1
+
+Figure B1 presents the five-seed validation accuracy comparison across all experimental models, including individual seed results, mean accuracy, and 95% confidence intervals.
+
+The standalone script allows the figure to be regenerated without retraining the models.
+
+Open a terminal in the root directory of the repository.
+
+Install the required libraries if they are not already installed:
+
+`python -m pip install numpy pandas matplotlib scipy`
+
+Run:
+
+`python figure_b1.py`
+
+The script reads the experimental results from:
+
+`results/seed_comparison.csv`
+
+The generated figure is saved as:
+
+`figure_b1.png`
+
+Alternatively, specify the input and output paths explicitly:
+
+`python figure_b1.py results/seed_comparison.csv results/figures/figure_b1.png`
 
 ## 8. Real-Time Sign Language Recognition Demo
 
@@ -186,20 +215,23 @@ The experimental implementation includes:
 - Training and validation curves for repeated experiments.
 - Generalization gap analysis.
 - Exported CSV results and figures.
-- Recorded experimental library versions in requirements.txt.
+- Recorded experimental library versions in `requirements.txt`.
+- A standalone Figure B1 generation script with documented execution commands.
 
 ### Saved Experimental Results
 
 The results directory contains:
 
-- seed_comparison.csv
-- confidence_intervals.csv
-- statistical_comparison.csv
-- generalization_gaps.csv
-- published_baseline_tuning.csv
-- figures/
+- `seed_comparison.csv`
+- `confidence_intervals.csv`
+- `statistical_comparison.csv`
+- `generalization_gaps.csv`
+- `published_baseline_tuning.csv`
+- `figures/`
 
 The notebook contains the implementation used to generate these experimental results.
+
+The `figure_b1.py` script uses the saved seed comparison results to regenerate Figure B1 independently of model training.
 
 Exact reproducibility may depend on hardware, software versions, and runtime compatibility.
 
